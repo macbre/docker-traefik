@@ -94,7 +94,7 @@ services:
     image: traefik/whoami:v1.12
     container_name: whoami
     restart: always
-    mem_limit: 8M
+    mem_limit: 32M
     hostname: ${HOSTNAME:-foo.bar}
     command:
        - "--name=whoami @ ${HOSTNAME:-foo.bar}"
