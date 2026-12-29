@@ -22,7 +22,9 @@ jobs:
           # make sure the letsencrypt directory is writable by the container
           sudo chown nobody:nogroup letsencrypt/
 
-          LOG_LEVEL=DEBUG HOSTNAME=${HOSTNAME} \
+          # some GitHub runners have a proxy listening on 127.0.0.2:443, so 0.0.0.0:443 can't be bound
+          # https://github.com/actions/runner-images/issues/15496
+          LOG_LEVEL=DEBUG HOSTNAME=${HOSTNAME} HTTPS_PORT=127.0.0.1:443 \
             docker compose up -d
 
           sleep 5
